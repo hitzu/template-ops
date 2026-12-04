@@ -1,0 +1,29 @@
+# Context for agents
+
+## What this repository is
+
+The hub of the product repositories listed in `factory.yaml`. It holds no product code. It holds how the systems connect, the aggregated graph, the business brain, and the issue inbox.
+
+## Reading order
+
+1. `brain/README.md` — what the business is today.
+2. `docs/ports.md` — **canonical**: what counts as a port. Do not contradict it.
+3. `docs/system-yaml-spec.md` — the per-repository schema.
+4. `docs/executor.md` — how the runner moves issues.
+
+## Project skills
+
+- To onboard or set up a project, load `.claude/skills/onboard-project/SKILL.md`.
+- To recommend what open issue to work on next, load `.claude/skills/recommend-issue/SKILL.md`. A recommendation does not authorize implementation or label changes.
+
+## Rules
+
+**The code is the source of truth. The graph is an index over it.** Use `graph/` to narrow a question, then verify in the code. Never present something derived from the graph as if it were written in the source.
+
+**The graph answers "can", not "should".** A technically possible edge may be forbidden by an ADR. Look for ADRs that touch both components before validating a new connection.
+
+**Never edit `graph/` by hand.** It is generated.
+
+**Never invent an edge.** If a call cannot be traced to real code, do not declare it.
+
+**Labels belong to the runner.** Agents never add or remove issue labels; they return structured output and the runner decides.

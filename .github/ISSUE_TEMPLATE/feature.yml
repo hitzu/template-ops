@@ -1,0 +1,54 @@
+name: Feature
+description: New capability or change in behavior.
+title: "feat: "
+labels: ["enhancement", "needs-plan"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What need or pain does this address? Include business context.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Starting point for the solution. The plan will refine it.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable outcomes that mean this is done.
+    validations:
+      required: true
+  - type: textarea
+    id: current-state
+    attributes:
+      label: Verified current state
+      description: What already exists in the code (with paths) and what is missing.
+    validations:
+      required: false
+  - type: textarea
+    id: questions
+    attributes:
+      label: Open questions
+      description: Unresolved decisions, dependencies, or risks.
+    validations:
+      required: false
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions
+      description: Filled during planning, dated. Binding choices only (scope, data model, migrations, cross-repo contract).
+    validations:
+      required: false
+  - type: input
+    id: repos
+    attributes:
+      label: Affected repositories (hint)
+      description: Optional. Repository ids from factory.yaml, comma-separated. The planner decides the final list.
+    validations:
+      required: false

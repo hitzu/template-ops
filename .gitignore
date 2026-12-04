@@ -1,0 +1,7 @@
+factory.yaml.local
+node_modules/
+dist/
+.obsidian/workspace*.json
+.DS_Store
+.atl/
+odd/

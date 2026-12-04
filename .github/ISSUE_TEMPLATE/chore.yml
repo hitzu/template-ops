@@ -1,0 +1,29 @@
+name: Chore
+description: Maintenance, tooling, or infrastructure with no product behavior change.
+title: "chore: "
+labels: ["chore", "needs-plan"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: input
+    id: repos
+    attributes:
+      label: Affected repositories (hint)
+    validations:
+      required: false

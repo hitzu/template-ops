@@ -1,0 +1,79 @@
+# Copy to factory.yaml and fill it. This is the only project-specific file the runner reads.
+
+project: my-project
+
+# Repository that holds the issues (usually this one).
+issues_repo: my-org/my-project-ops
+
+# Users allowed to approve an issue (add ready-to-implement). Checked in code.
+approvers:
+  - my-github-user
+
+# Where the runner keeps its lock and logs.
+state_dir: ~/.factory/my-project
+
+delivery:
+  # local: branches stay in the worktrees, no push, no PR.
+  # pr: push the branch and open a PR per repository (never merges).
+  mode: local
+  # Automatic fix attempts after a failed verification or a red CI, per approval.
+  max_fix_attempts: 1
+  # Times a changes_requested review goes back to the coding agent before a human takes it (0: never).
+  max_review_rounds: 1
+
+review:
+  # gentle-ai: run `gentle-ai review assess` (no model, no tokens) on each repository in in-review;
+  # a high-risk change is flagged for a human RDD review with the exact command. off: skip it.
+  risk_assessment: gentle-ai
+
+agents:
+  # Tried in order; the next one is used when a provider reports quota exhaustion.
+  providers: [claude, codex]
+  timeout_minutes: 45
+  claude:
+    # One model per step. Each step missing here comes from gentle-ai
+    # (~/.gentle-ai/state.json: plan=sdd-propose, implement/fix=sdd-apply, review=sdd-verify),
+    # then from the defaults below. `pnpm runner config` prints the result.
+    # A single `model: <name>` key still sets every step that `models` leaves out.
+    models:
+      plan: opus
+      review: opus
+      # implement: sonnet
+      # fix: sonnet
+    # Tools for steps that must not write (plan, review). Keep Bash out: even
+    # "Bash(git diff:*)" admits `git diff --output=<file>`, which writes.
+    read_only_tools: [Read, Glob, Grep]
+    # Tools for the implement and fix steps. Edit/Write are limited to the worktrees,
+    # but Bash is NOT a filesystem sandbox: it can write anywhere and use your gh login.
+    # Prefer codex first (OS sandbox, workspace-write) or run the runner in a sandboxed user.
+    write_tools: [Read, Glob, Grep, Edit, Write, Bash]
+  codex:
+    # Available names depend on the account (a ChatGPT login does not serve every API model).
+    models:
+      plan: gpt-5.6-sol
+      implement: gpt-5.6-terra
+      fix: gpt-5.6-terra
+      review: gpt-5.6-sol
+
+# Product repositories. `path` is the main checkout; worktrees go next to it in <path>-worktrees/.
+repos:
+  - id: api
+    github: my-org/my-api
+    path: ~/projects/my-api
+    base_branch: main
+    # Run in a new worktree. Available env: ISSUE, PORT, WORKTREE, MAIN_CHECKOUT.
+    setup:
+      - cp "$MAIN_CHECKOUT/.env.test" .env.test
+      - pnpm install --frozen-lockfile
+    verify:
+      - pnpm lint
+      - pnpm test
+  - id: front
+    github: my-org/my-front
+    path: ~/projects/my-front
+    base_branch: main
+    setup:
+      - yarn install --frozen-lockfile
+    verify:
+      - yarn lint
+      - yarn build

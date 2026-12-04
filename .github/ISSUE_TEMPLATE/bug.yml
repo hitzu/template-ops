@@ -1,0 +1,37 @@
+name: Bug
+description: Something does not behave as expected.
+title: "fix: "
+labels: ["bug", "needs-plan"]
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: What happens, with steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: cause
+    attributes:
+      label: Verified cause
+      description: Where it breaks (path and symbol), if known. Filled during planning.
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: input
+    id: repos
+    attributes:
+      label: Affected repositories (hint)
+    validations:
+      required: false

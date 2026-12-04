@@ -1,0 +1,31 @@
+# Created by scripts/bootstrap.sh. State labels are owned by the runner; only approvers add ready-to-implement.
+- name: needs-plan
+  color: "fbca04"
+  description: Idea captured, plan still has gaps. Nobody implements it.
+- name: awaiting-human
+  color: "d4c5f9"
+  description: The planning agent posted a plan and questions; waiting for a human.
+- name: ready-to-implement
+  color: "0e8a16"
+  description: Planned with no gaps. Only an approver adds it.
+- name: in-progress
+  color: "1d76db"
+  description: The runner is implementing and verifying.
+- name: in-review
+  color: "5319e7"
+  description: Implementation verified; waiting for CI and the review agent.
+- name: awaiting-approval
+  color: "006b75"
+  description: Reviewed by the agent; a human reviews and merges.
+- name: blocked
+  color: "b60205"
+  description: The runner stopped; see its last comment.
+- name: enhancement
+  color: "a2eeef"
+  description: New capability
+- name: bug
+  color: "d73a4a"
+  description: Something is broken
+- name: chore
+  color: "cfd3d7"
+  description: Maintenance
