@@ -6,6 +6,10 @@ Nothing is implemented here. This repository turns ideas into GitHub issues that
 
 Product repositories are listed in `factory.yaml`. You may **read** them to ground an issue. Do not modify them unless the user explicitly asks.
 
+## Interface design
+
+When planning an interface change, consult [Cimientos de UX](docs/design/cimientos-de-ux.md). Cite the applicable rule and describe the observable outcome in the acceptance criteria.
+
 ## Flow
 
 1. Understand the idea. If something that changes the scope is missing, ask **one** question and wait.

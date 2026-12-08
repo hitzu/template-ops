@@ -4,6 +4,10 @@
 
 The hub of the product repositories listed in `factory.yaml`. It holds no product code. It holds how the systems connect, the aggregated graph, the business brain, and the issue inbox.
 
+## Interface design
+
+When planning an interface change, consult [Cimientos de UX](docs/design/cimientos-de-ux.md). Cite the applicable rule and describe the observable outcome in the acceptance criteria.
+
 ## Reading order
 
 1. `brain/README.md` — what the business is today.
