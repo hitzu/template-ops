@@ -40,6 +40,13 @@ For each repository you get its facts, a proposed `factory.yaml` entry, and `con
 - Ask how each worktree gets its environment: which env files to copy, whether it needs its own database, which port variable the server reads. Put the answer in `setup` as commands. Never print or copy secret values into the repository.
 - Show the final entry for each repository and get a yes before keeping it.
 
+### Bruno collections for backend repositories
+
+- Find the existing Bruno collection for each backend API and reuse it. If there is no collection, agree with the human on its location in the backend repository and create a versioned starter collection there.
+- Include a local environment with a configurable base URL and a runnable example request for an existing endpoint. Use placeholders for authentication values and use synthetic example data.
+- Record the collection path and local setup in the backend repository's README. Run an example request against the local API with the human to confirm the collection works for manual QA and agent use.
+- Follow the [API change rule](../brain/technical/bruno-collections.md) for keeping the collection current after onboarding.
+
 ## 2. Capture the project brain
 
 Use the [brain structure](../brain/README.md). Write only what the first issue needs: one note for the selected flow in `brain/flows/<flow>.md`, and its terms in `brain/glossary.md`.

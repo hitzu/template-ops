@@ -5,12 +5,13 @@ Issues describe changes and age when closed; agent memory is per session and its
 
 ## One product brain
 
-The brain explains the business, not the implementation. Technical knowledge already has a home, and each home changes with its own trigger:
+The product brain explains the business. The technical brain (`technical/`) records engineering rules that apply across product repositories. Use these locations for technical knowledge:
 
 | Question | Where it lives |
 |---|---|
 | How the repositories connect (endpoints, contracts) | Each repository's `system.yaml` and the aggregated `graph/` |
 | Why an expensive technical decision was taken | `docs/adr/` |
+| Engineering rules shared across product repositories | [`technical/`](technical/) |
 | The conventions of one repository | That repository's agent docs and skills |
 | How an issue was built | The issue's Guides |
 
