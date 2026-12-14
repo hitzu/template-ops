@@ -10,15 +10,18 @@ When planning an interface change, consult [Cimientos de UX](docs/design/cimient
 
 ## Reading order
 
-1. `brain/README.md` — what the business is today.
+1. `brain/README.md` — current behavior and confirmed intent, tracked separately.
 2. `docs/ports.md` — **canonical**: what counts as a port. Do not contradict it.
 3. `docs/system-yaml-spec.md` — the per-repository schema.
 4. `docs/executor.md` — how the runner moves issues.
 
 ## Project skills
 
+Work one issue at a time. After verification or closure, follow the learning offer in `maintain-brain`. For a requested code and test walkthrough, load `.claude/skills/learn-issue/SKILL.md`.
+
 - To onboard or set up a project, load `.claude/skills/onboard-project/SKILL.md`.
 - To recommend what open issue to work on next, load `.claude/skills/recommend-issue/SKILL.md`. A recommendation does not authorize implementation or label changes.
+- For business rule design, planning, implementation verification, issue closure, read-only Brain audits or Brain reconciliation, load `.claude/skills/maintain-brain/SKILL.md`. Confirming a decision does not authorize saving the note.
 
 ## Rules
 

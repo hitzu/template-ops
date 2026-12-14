@@ -43,7 +43,7 @@ Idea ──► Issue ──► Plan ──► Ready ──► Implement ──�
 | `.github/` | Issue templates and the label set |
 | `brain/` | Business knowledge: glossary, one note per flow, shared rules |
 | `docs/` | Onboarding guide, runner contract, cross-repo ports, `system.yaml` spec, ADRs |
-| `.claude/skills/` | Onboarding and issue recommendation |
+| `.claude/skills/` | Onboarding, issue recommendation, Brain maintenance and optional issue walkthroughs |
 | `factory.yaml` | Project configuration for the runner (repositories, commands, approvers, providers) |
 | `graph/` | Aggregated cross-repo graph, generated, never edited by hand |
 | `prompts/`, `runner/`, `scripts/` | The optional runner: its prompts, code, and scheduling helpers |
@@ -74,6 +74,15 @@ The **Closure** lists what shipped, deviations from the Guides and why, the pull
 
 ### Brain notes
 
+Use [maintain-brain](.claude/skills/maintain-brain/SKILL.md) without a scheduler. Ask the agent to compare a design with a flow, check an implementation against the agreed rules, or prepare the Brain update after merge.
+
+Ask “What changed in the Brain for this issue?” Review the affected rules and terms together. No durable change means no new note.
+
+For a walkthrough, ask “Show me the change and its test.” [learn-issue](.claude/skills/learn-issue/SKILL.md) explains the key files, decision and assertion in chat, without running tests or delaying closure.
+
+- **Audit (read-only):** “Audit the checkout Brain against local code, task decisions and open questions. Separate integrated changes from work in progress and tests found from tests run.”
+- **Reconcile:** “Draft the checkout rule changes supported by that evidence.” Review the [proposed differences](.claude/skills/maintain-brain/references/reconciliation.md) before approving any edits.
+
 One note per flow in `brain/flows/`. Each rule states the business rule, who confirmed it, and whether the code meets it:
 
 ```markdown
@@ -90,7 +99,7 @@ sources:
   - Issue: #12
 ```
 
-A rule the code does not meet is a known defect with its issue. The full format, the glossary, and the closure review are in [`brain/README.md`](brain/README.md).
+An unmet rule that already applies is a defect. A confirmed future change is `not built`, not a defect. Keep the current behavior visible until the change is integrated and verified. Approve the exact draft before it is saved. See [`brain/README.md`](brain/README.md) for the format and closure review.
 
 ### ADRs
 

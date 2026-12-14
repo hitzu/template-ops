@@ -53,8 +53,8 @@ Use the [brain structure](../brain/README.md). Write only what the first issue n
 
 - Draft the entry, the outcome, the actors, the [rules](../brain/README.md#rules) that change the outcome, and what is still unverified.
 - For existing behavior, record each repository's commit in `sources` and cite `repo:path#symbol` for what the code does. Rules found in code start as `unconfirmed`. If sources contradict one another, record the contradiction as unverified instead of treating it as a fact.
-- Review the draft rule by rule with the human: for each rule, ask whether that is how the business should work. Record who confirmed it and when; a rule the code does not meet becomes `not met` and needs an issue.
-- For a new project, record human-confirmed goals and rules as confirmed and `not built`, citing the decision or supplied material. Keep unconfirmed ideas in [open questions](../onboarding/open-questions.md), with their source.
+- Review the draft rule by rule with the human: for each rule, ask whether that is how the business should work. Record who confirmed it and when; a rule that already applies but is contradicted by code becomes `not met` and needs an issue.
+- For new and existing projects, record confirmed future rules as `not built` before implementation, citing the decision or supplied material. Keep unconfirmed ideas in [open questions](../onboarding/open-questions.md), with their source.
 - Never write credentials, customer data, or unfixed security flaws into `brain/`.
 - Show the drafts and get a yes before writing them.
 
